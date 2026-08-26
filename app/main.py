@@ -137,3 +137,10 @@ def test_database():
     return {
         "database": "Connected successfully!"
     }
+    
+    @app.get("/version")
+def version():
+    return {
+        "app": "AI Business Assistant",
+        "deployment": "backend-sync-v2",
+    }

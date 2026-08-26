@@ -15,6 +15,7 @@ from app.services.business_service import (
     update_my_business,
 )
 
+
 router = APIRouter(
     prefix="/business",
     tags=["Business"],
