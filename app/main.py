@@ -1,14 +1,19 @@
 import os
+
 from dotenv import load_dotenv
-
-load_dotenv()
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.database import Base, engine
 
-from fastapi.middleware.cors import CORSMiddleware
+# ============================================================
+# LOAD ENVIRONMENT VARIABLES
+# ============================================================
+
+load_dotenv()
+
+
 # ============================================================
 # MODELS
 # ============================================================
@@ -55,6 +60,11 @@ app = FastAPI(
     version="1.0.0",
 )
 
+
+# ============================================================
+# CORS
+# ============================================================
+
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:5173",
@@ -62,6 +72,7 @@ FRONTEND_URL = os.getenv(
 
 allowed_origins = [
     FRONTEND_URL,
+    "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
 
@@ -73,14 +84,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth_router)
-app.include_router(business_router)
-app.include_router(chat_router)
-app.include_router(knowledge_router)
-app.include_router(documents_router)
-app.include_router(products_router)
-app.include_router(leads_router)
-app.include_router(appointments_router)
 
 # ============================================================
 # REGISTER ROUTERS
