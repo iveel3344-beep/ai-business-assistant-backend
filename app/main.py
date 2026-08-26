@@ -137,8 +137,13 @@ def test_database():
     return {
         "database": "Connected successfully!"
     }
-    
-    @app.get("/version")
+
+
+# ============================================================
+# VERSION CHECK
+# ============================================================
+
+@app.get("/version")
 def version():
     return {
         "app": "AI Business Assistant",
